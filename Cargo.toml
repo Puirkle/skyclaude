@@ -1,0 +1,59 @@
+[package]
+name = "skyclaude"
+version = "0.1.0"
+edition = "2021"
+description = "Real-time computer use for Claude on Windows: an MCP server for Claude Code and Claude Desktop, plus a voice-and-text overlay that acts while Claude is still streaming"
+license = "MIT"
+readme = "README.md"
+keywords = ["claude", "mcp", "computer-use", "automation", "agent"]
+categories = ["command-line-utilities", "accessibility", "gui"]
+
+[features]
+default = ["voice"]
+# Push-to-talk speech input with a local Whisper model (builds whisper.cpp, needs CMake + MSVC).
+voice = ["dep:whisper-rs", "dep:cpal"]
+
+[dependencies]
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+base64 = "0.22"
+jpeg-encoder = { version = "0.6", features = ["simd"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+raw-window-handle = "0.6"
+eframe = { version = "0.31", default-features = false, features = ["default_fonts", "glow"] }
+whisper-rs = { version = "0.14", optional = true }
+cpal = { version = "0.15", optional = true }
+
+[dependencies.windows]
+version = "0.61"
+features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Com",
+    "Win32_System_Console",
+    "Win32_System_Variant",
+    "Win32_System_Ole",
+    "Win32_UI_Accessibility",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_System_Threading",
+]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 16
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3

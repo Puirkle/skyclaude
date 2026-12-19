@@ -1,0 +1,7 @@
+/target
+*.jpg
+*.png
+!docs/*.png
+/dist
+# Local build settings (target dir on this PC)
+/.cargo/
